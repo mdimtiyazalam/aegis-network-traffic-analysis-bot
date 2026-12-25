@@ -1,0 +1,131 @@
+#noesis {
+    position:fixed;
+    z-index:40;
+    width:64px;
+    height:64px;
+    display:block;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    box-shadow:none;
+    transform:none;
+    transition:none;
+    overflow:visible;
+    user-select:none;
+    touch-action:none;
+    cursor:grab;
+}
+#noesis > * {pointer-events:none}
+#noesis canvas {
+    display:block;
+    width:100%;
+    height:100%;
+    filter:drop-shadow(0 7px 7px #00171142);
+    animation:noesis-drift 9s ease-in-out infinite;
+}
+#noesis[data-state="unknown"] canvas {filter:grayscale(1);opacity:.76}
+#noesis::before {
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:22%;
+    width:56%;
+    height:6%;
+    background:radial-gradient(ellipse,#00161166,transparent 72%);
+    filter:blur(2px);
+    animation:noesis-shadow 9s ease-in-out infinite;
+}
+#noesis span, #noesis small {
+    position:absolute;
+    right:100%;
+    display:block;
+    background:#102923f5;
+    color:white;
+    width:138px;
+    opacity:0;
+    transition:opacity .2s;
+    text-align:center;
+    line-height:16px;
+}
+#noesis span {
+    bottom:50%;
+    padding:8px 0 0;
+    font-size:11px;
+    letter-spacing:.23em;
+    border-radius:12px 12px 0 0;
+}
+#noesis small {
+    top:50%;
+    padding:0 0 8px;
+    font-size:12px;
+    border-radius:0 0 12px 12px;
+}
+#noesis[data-side="left"] :is(span,small) {right:auto;left:100%}
+#noesis:is(:hover,:focus-visible):not([data-moving]) :is(span,small) {opacity:1}
+#noesis[data-moving] {cursor:grabbing}
+#noesis[data-moving] canvas,#noesis[data-moving]::before {animation-play-state:paused}
+@keyframes noesis-drift {
+    33% {transform:translate(3px,-7px)}
+    69% {transform:translate(-3px,-4px)}
+}
+@keyframes noesis-shadow {33% {transform:scale(.79);opacity:.5}}
+@media(max-width:760px) {#noesis {width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce) {
+    #noesis canvas,#noesis::before {animation:none}
+}
+#noesis[data-expanded] {opacity:0;pointer-events:none}
+#brief {
+    --ns-accent:#086653;
+    position:fixed;inset:auto;margin:0;
+    box-sizing:border-box;width:min(416px,calc(100vw - 24px));max-width:none;
+    max-height:calc(100dvh - 28px);overflow:hidden;
+    padding:0;border-radius:26px;animation:none;transition:none;
+    background:linear-gradient(145deg,#f1faf5fa,#fffdf9fa 44%);
+    border:1px solid #ffffffa1;box-shadow:0 22px 76px #001c1938;
+    color:var(--text);font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums;
+}
+#brief[open] {display:flex;flex-direction:column}
+#brief::backdrop {background:#0015111f;backdrop-filter:blur(1.5px)}
+:root[data-theme="midnight"] #brief {
+    --ns-accent:#82e7c9;background:linear-gradient(140deg,#132722fa,#161818fa 46%);
+    border-color:#ffffff20;
+}
+#brief .dialog-head,#brief .ns-foot {display:flex;align-items:center;gap:12px;padding:14px 20px;flex:none}
+#brief canvas {width:44px;height:44px;flex:none}
+#brief h2 {font-size:14px;letter-spacing:.16em;margin:0;flex:1;overflow-wrap:anywhere}
+#brief small {font-weight:400;letter-spacing:0;display:block;color:var(--muted);font-size:12px}
+#brief #dismiss {border-radius:50%;width:34px;height:34px;font-size:22px;padding:0;line-height:1}
+#brief .ns-body {min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px 20px}
+#brief p {margin:0}
+#brief {height:min(576px,calc(100dvh - 28px));font-size:14px;--chat-soft:#0a61450c;--chat-line:#11554020}
+:root[data-theme="midnight"] #brief {--chat-soft:#ffffff0d;--chat-line:#ffffff1c}
+#brief .dialog-head {padding:14px 17px;border-bottom:1px solid var(--chat-line);gap:10px}
+#brief .dialog-head button {padding:7px 11px;font-size:12px;border-radius:18px}
+#brief .dialog-head #dismiss {font-size:21px;padding:0}
+#brief h2 small {margin-top:2px}
+#brief:not([data-freshness="recent"]) h2 small {color:#855100}
+:root[data-theme="midnight"] #brief:not([data-freshness="recent"]) h2 small {color:#ffd18a}
+#brief .ns-body {flex:1;scrollbar-width:thin;padding:22px 18px 8px}
+#brief .ns-body p {margin:0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#brief .ns-bot {max-width:96%;margin:0 0 20px}
+#brief .ns-bot::before {content:"NOESIS";display:block;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--ns-accent);margin:0 0 6px}
+#brief .ns-me {width:fit-content;max-width:86%;margin:0 0 20px auto;padding:10px 15px;border-radius:19px 19px 5px 19px;background:var(--ns-accent);color:white}
+:root[data-theme="midnight"] #brief .ns-me {background:#18483e;color:#eefff9}
+#brief .ns-prompts {display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#brief .ns-prompts button {text-align:left;border-radius:16px;font-size:13px;padding:9px 13px;border:1px solid var(--chat-line);background:var(--chat-soft);color:var(--text)}
+#brief .ns-prompts button:hover {border-color:var(--ns-accent)}
+#brief .ns-foot {display:block;padding:12px 15px;border-top:1px solid var(--chat-line)}
+#brief .ns-foot div {display:flex;align-items:flex-end;gap:6px;background:var(--chat-soft);border:1px solid var(--chat-line);border-radius:23px;padding:6px}
+#brief .ns-foot div:focus-within {border-color:var(--ns-accent)}
+#brief textarea {font:inherit;line-height:21px;min-height:36px;box-sizing:border-box;border:0;background:transparent;resize:none;flex:1;min-width:0;outline:0;color:inherit;padding:7px 8px}
+#brief textarea::placeholder {color:var(--muted)}
+#brief .ns-foot button {width:36px;height:36px;border-radius:50%;background:var(--ns-accent);color:white;font-size:21px;padding:0;border:0}
+:root[data-theme="midnight"] #brief .ns-foot button {color:#0c2822}
+#brief .ns-foot small {font-size:11px;text-align:center;margin-top:7px}
+#brief [data-typing]::after {content:"";display:inline-block;width:6px;height:14px;vertical-align:middle;background:var(--ns-accent);margin-left:3px;animation:nsBlink .8s ease-in-out infinite alternate}
+@keyframes nsBlink {to{opacity:.18}}
+#noesis[data-state="normal"]:not([data-freshness="recent"])::after {content:"";position:absolute;right:4px;top:5px;width:9px;height:9px;border-radius:50%;background:#f4ae36;border:1px solid #70470c}
+@media(max-width:450px){#brief textarea{font-size:16px}#brief .dialog-head{gap:6px;padding:10px}#brief canvas{width:34px;height:34px}}
+@media(max-height:420px){#brief .dialog-head,#brief .ns-foot{padding:6px 12px}#brief .ns-foot small{display:none}}

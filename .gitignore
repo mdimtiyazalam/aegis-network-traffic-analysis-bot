@@ -1,0 +1,36 @@
+# Private runtime data and original evidence
+/logs/
+/captures/
+/reports/
+/evidence/
+*.db
+*.db-*
+*.sqlite*
+*.pcap*
+*.cap
+*.log*
+*.zip
+*.tar*
+*.bak
+*.key
+*.pem
+*.p12
+*.pfx
+.env*
+*.secret
+*.token
+# Review machine-specific files before preparing portable examples
+/config/settings.py
+/deployment/systemd/
+/docs/AEGIS-Continuous.md
+# Generated files and editors
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+node_modules/
+.DS_Store

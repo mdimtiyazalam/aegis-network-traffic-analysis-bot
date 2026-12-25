@@ -1,0 +1,22 @@
+[Unit]
+Description=AEGIS local read-only dashboard
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=@USER@
+Group=@GROUP@
+WorkingDirectory=@PROJECT@
+ExecStart=@PROJECT@/.venv/bin/python -u -m dashboard.server --port 8080
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

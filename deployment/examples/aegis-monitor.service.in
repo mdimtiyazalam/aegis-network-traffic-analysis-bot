@@ -1,0 +1,29 @@
+[Unit]
+Description=AEGIS Autonomous Network Traffic Monitoring Engine
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=@USER@
+Group=@GROUP@
+SupplementaryGroups=wireshark
+WorkingDirectory=@PROJECT@
+ExecStart=@PROJECT@/.venv/bin/python -u -m agent.aegis_stream
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+KillMode=mixed
+TimeoutStopSec=45
+SuccessExitStatus=130
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aegis-monitor
+
+[Install]
+WantedBy=multi-user.target

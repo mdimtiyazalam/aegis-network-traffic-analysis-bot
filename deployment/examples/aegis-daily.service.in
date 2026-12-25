@@ -1,0 +1,19 @@
+[Unit]
+Description=AEGIS daily traffic report for completed Indian calendar days
+After=time-sync.target
+StartLimitIntervalSec=1800
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=@USER@
+Group=@GROUP@
+WorkingDirectory=@PROJECT@
+ExecStart=@PROJECT@/.venv/bin/python -B -m analysis.aegis_daily
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+Nice=10
+Restart=on-failure
+RestartSec=120

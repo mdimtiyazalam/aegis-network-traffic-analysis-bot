@@ -1,0 +1,11 @@
+[Unit]
+Description=Run AEGIS daily reports at 00:05 India time
+
+[Timer]
+OnCalendar=*-*-* 00:05:00 Asia/Kolkata
+Persistent=true
+AccuracySec=1s
+Unit=aegis-daily.service
+
+[Install]
+WantedBy=timers.target

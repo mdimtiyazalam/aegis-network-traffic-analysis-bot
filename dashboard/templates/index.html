@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AEGIS Network Monitor shows captured packets, detection runs and security alerts in a read-only dashboard.">
+    <title>AEGIS</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link rel="stylesheet" href="/static/noesis.css">
+    <script src="/static/noesis.js" defer></script>
+    <script src="/static/dashboard.js" defer></script>
+    <link rel="stylesheet" href="/static/history.css">
+    <script src="/static/history.js" defer></script>
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <aside class="sidebar glass">
+
+            <div class="identity">
+                <span class="mark" aria-hidden="true">A</span>
+                <div>
+                    <strong>AEGIS</strong>
+                    <small>Traffic Analysis Bot</small>
+                </div>
+            </div>
+
+            <nav class="navigation" aria-label="Dashboard sections">
+                <button type="button" data-view="overview" aria-current="page">
+                    Overview
+                </button>
+
+                <button type="button" data-view="packets">
+                    Captured packets
+                </button>
+
+                <button type="button" data-view="alerts">
+                    Security alerts
+                </button>
+
+                <button type="button" data-view="runs">
+                    Detection runs
+                </button>
+                <button type="button" data-view="history">Traffic history</button>
+            </nav>
+
+            <button id="noesis" type="button" aria-haspopup="dialog" aria-controls="brief">
+                <canvas width="384" height="384" aria-hidden="true"></canvas>
+                <span>NOESIS</span>
+                <small id="signal">Waiting for data</small>
+            </button>
+            <div class="sidebar-foot">
+                <span class="indicator" id="connection" role="status">
+                    Connecting
+                </span>
+                <small>Local · Read-only</small>
+            </div>
+
+        </aside>
+
+        <main class="workspace">
+
+            <header class="topbar">
+                <div>
+                    <strong id="page-label">Overview</strong>
+                    <small id="updated">Waiting for data</small>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <div class="theme-control">
+    <span>Dark mode</span>
+    <button id="theme-toggle" type="button" class="theme-toggle"
+        role="switch" aria-label="Dark mode" aria-checked="false">
+        <span class="switch-knob" aria-hidden="true"></span>
+    </button>
+</div>
+
+                    <button id="refresh" type="button" class="refresh">
+                    Refresh data
+                </button>
+
+                </div>
+            </header>
+
+            <div id="error" role="status" class="error" hidden></div>
+
+            <!-- Overview -->
+
+            <section id="overview" class="view">
+
+                <div class="heading">
+                    <div>
+                        <h1>Network overview</h1>
+                        <p id="network">Loading network configuration…</p>
+                    </div>
+                </div>
+
+                <div class="metrics">
+
+                    <article class="metric glass">
+                        <span>Captured packets</span>
+                        <strong id="packet-count">—</strong>
+                        <small>All stored records</small>
+                    </article>
+
+                    <article class="metric glass">
+                        <span>Captured volume</span>
+                        <strong id="byte-count">—</strong>
+                        <small>All stored packet sizes</small>
+                    </article>
+
+                    <article class="metric glass">
+                        <span>Detection runs</span>
+                        <strong id="run-count">—</strong>
+                        <small>Completed analyses</small>
+                    </article>
+
+                    <article class="metric glass">
+                        <span>Security alerts</span>
+                        <strong id="alert-count">—</strong>
+                        <small id="new-count">Stored findings</small>
+                    </article>
+
+                </div>
+
+                <div class="overview-grid">
+
+                    <article class="panel glass">
+
+                        <div class="panel-head">
+                            <h2>Analyzed traffic</h2>
+                            <span>Latest 30 runs</span>
+                        </div>
+
+                        <div class="chart-content">
+
+                            <div class="chart-summary">
+                                <strong id="chart-total">—</strong>
+                                <small>Packets analyzed in displayed runs</small>
+                            </div>
+
+                            <canvas
+                                id="activity-chart"
+                                width="900"
+                                height="320"
+                                aria-label="Analyzed packets per detection run"
+                                role="img">
+                            </canvas>
+
+                            <p id="chart-note" class="chart-note">
+                                Waiting for data
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="panel glass">
+
+                        <div class="panel-head">
+                            <h2>Protocol distribution</h2>
+                            <span>All packets</span>
+                        </div>
+
+                        <div class="protocol-content">
+
+                            <div class="ring">
+
+                                <canvas
+                                    id="protocol-chart"
+                                    width="400"
+                                    height="400"
+                                    aria-hidden="true">
+                                </canvas>
+
+                                <div class="ring-center">
+                                    <strong id="ring-total">—</strong>
+                                    <small>Packets</small>
+                                </div>
+
+                            </div>
+
+                            <div id="protocols" class="distribution"></div>
+
+                        </div>
+
+                        <details id="all-protocols" class="all-protocols" hidden>
+                            <summary>View all protocols</summary>
+                            <div id="protocol-details"></div>
+                        </details>
+
+                    </article>
+
+                </div>
+
+                <div class="lower-grid">
+
+                    <article class="panel glass">
+
+                        <div class="panel-head">
+                            <h2>Latest detection run</h2>
+                            <span id="latest-time">—</span>
+                        </div>
+
+                        <div id="latest-run" class="latest"></div>
+
+                    </article>
+
+                    <article class="panel glass">
+
+                        <div class="panel-head">
+                            <h2>Recent detection runs</h2>
+
+                            <button type="button" data-view="runs" class="subtle">
+                                View runs
+                            </button>
+                        </div>
+
+                        <div class="table-wrap">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Recorded (UTC)</th>
+                                        <th>Packets</th>
+                                        <th>Alerts</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="overview-runs"></tbody>
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- Captured packets -->
+
+            <section id="packets" class="view" hidden>
+
+                <div class="heading">
+                    <h1>Captured packets</h1>
+                    <p>Search the most recent 100 stored packet records.</p>
+                </div>
+
+                <article class="panel glass">
+
+                    <div class="filters">
+                        <input
+                            id="packet-search"
+                            type="search"
+                            placeholder="Search IP, port or protocol"
+                            aria-label="Search packet records">
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Timestamp (UTC)</th>
+                                    <th>Source</th>
+                                    <th>Destination</th>
+                                    <th>Protocol</th>
+                                    <th>Bytes</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="packet-rows"></tbody>
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Security alerts -->
+
+            <section id="alerts" class="view" hidden>
+
+                <div class="heading">
+                    <h1>Security alerts</h1>
+                    <p>Stored findings that require investigation.</p>
+                </div>
+
+                <div class="metrics three">
+
+                    <article class="metric glass">
+                        <span>High</span>
+                        <strong id="high-count">—</strong>
+                    </article>
+
+                    <article class="metric glass">
+                        <span>Medium</span>
+                        <strong id="medium-count">—</strong>
+                    </article>
+
+                    <article class="metric glass">
+                        <span>Low</span>
+                        <strong id="low-count">—</strong>
+                    </article>
+
+                </div>
+
+                <article class="panel glass">
+
+                    <div class="filters">
+
+                        <label>
+                            Severity
+                            <select id="severity">
+                                <option value="">All</option>
+                                <option>High</option>
+                                <option>Medium</option>
+                                <option>Low</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Status
+                            <select id="status">
+                                <option value="">All</option>
+                                <option>New</option>
+                                <option>Acknowledged</option>
+                                <option>Resolved</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Finding</th>
+                                    <th>Host</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Last recorded (UTC)</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="alert-rows"></tbody>
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Detection runs -->
+
+            <section id="runs" class="view" hidden>
+
+                <div class="heading">
+                    <h1>Detection runs</h1>
+                    <p>Latest 30 completed analyses, including zero-alert runs.</p>
+                </div>
+
+                <article class="panel glass">
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Recorded (UTC)</th>
+                                    <th>Window start (UTC)</th>
+                                    <th>Window end (UTC)</th>
+                                    <th>Analyzed packets</th>
+                                    <th>Alerts</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="run-rows"></tbody>
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <section id="history" class="view" hidden>
+                <div class="heading"><h1>Traffic history</h1>
+                <p>Explore stored packets by time and IP address.</p></div>
+                <div class="panel glass hist-controls">
+                    <label>Range<select id="hist-range">
+                        <option value="15">15 minutes</option><option value="60">1 hour</option>
+                        <option value="360">6 hours</option><option value="1440" selected>24 hours</option>
+                        <option value="10080">7 days</option></select></label>
+                    <label>IP address<input id="hist-host" placeholder="All endpoints" maxlength="64"></label>
+                    <label>End in UTC · optional<input id="hist-end" placeholder="Now" maxlength="40"></label>
+                    <button id="hist-go">Load history</button><button id="hist-reset">Reset</button>
+                </div>
+                <p id="hist-info" role="status"></p>
+                <div id="hist-results" hidden>
+                    <button id="hist-download" type="button">Download HTML report</button>
+                    <div id="hist-metrics" class="metrics"></div>
+                    <article class="panel glass hist-box" id="hist-baseline" aria-live="polite">
+                        <h2>Host baseline</h2>
+                        <p id="hist-readiness"></p>
+                        <div id="hist-assessment"></div>
+                    </article>
+                    <article class="panel glass hist-box">
+                        <div class="hist-switch"><h2 id="hist-title">Packet activity</h2>
+                            <div role="group" aria-label="Chart measurement">
+                                <button type="button" id="hist-count" aria-pressed="true">Packets</button>
+                                <button type="button" id="hist-volume" aria-pressed="false">Bytes</button>
+                            </div>
+                        </div>
+                        <p id="hist-peak"></p>
+                        <div id="hist-bars"></div>
+                        <div id="hist-axis"></div>
+                        <p id="hist-hover" aria-live="polite"></p>
+                        <p id="hist-protos"></p>
+                        <p>Stripes below a bar mean no global run was recorded. Empty intervals can reflect monitoring gaps.</p>
+                    </article>
+                    <article class="panel glass hist-box">
+                        <h2>IP endpoints by packet count</h2>
+                        <div class="hist-scroll"><table><thead><tr><th>IP address</th><th>Packets</th>
+                        <th>Sent</th><th>Received</th><th>Same IP</th><th>Volume</th><th>Last seen (UTC)</th></tr></thead>
+                        <tbody id="hist-rows"></tbody></table></div>
+                        <p id="hist-peers"></p>
+                        <p>Choose an IP to inspect the same interval. Same-IP packets count once in each direction and once in the packet total. Broadcast destinations are excluded from the endpoint ranking for the configured subnet.</p>
+                    </article>
+                </div>
+            </section>
+            <footer>
+                Live views refresh every 5 seconds · History refreshes on request · All times UTC
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Record inspection window -->
+
+    <dialog id="details" class="glass" aria-labelledby="detail-title">
+
+        <div class="dialog-head">
+            <h2 id="detail-title">Record details</h2>
+            <button id="close-details" type="button">Close</button>
+        </div>
+
+        <div id="detail-body"></div>
+
+    </dialog>
+
+    <dialog class="glass" id="brief" aria-labelledby="brief-title">
+        <div class="dialog-head">
+            <h2 id="brief-title">NOESIS · Network summary</h2>
+            <button type="button" id="dismiss" autofocus>Close</button>
+        </div>
+        <p id="priority"></p>
+        <p id="traffic"></p>
+        <p id="run"></p>
+        <small id="stamp"></small>
+        <p><button type="button" id="review">Review alerts</button></p>
+    </dialog>
+</body>
+</html>
