@@ -24,6 +24,8 @@ const d={
         window_start:"2026-12-24T11:01:47Z",window_end:"2026-12-24T11:01:57Z",
         evidence:{syn_packets:100,syn_packets_per_second:10,minimum_packets:100,rate_threshold:10}}
 };
+assert.match(answer("Is my network under attack?",d,true),/simulation.*192\.168\.195\.20.*8080/i);
+assert.match(answer("Is my network under attack?",d,false),/confirm or rule out.*Medium/i);
 const checks=[
     ["what should i investigate first?",/192\.168\.195\.20.*destination services.*11:01:47/],
     ["are there any security threats",/1 new alert.*Medium.*test finding/],

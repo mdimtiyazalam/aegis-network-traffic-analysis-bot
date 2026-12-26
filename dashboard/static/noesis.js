@@ -285,6 +285,14 @@
             if (data.status_counts.New > data.new_high) actions.push("Review the remaining new alerts for affected hosts and timestamps.");
             return actions.join(" ") || "No new alerts on record. Review the latest detection window and compare traffic with expected activity.";
         }
+        if (/\b(under (?:an? )?attack|being attacked|am i attacked)\b/.test(q)) {
+            if (demo) return "This simulation cannot tell whether your live network is under attack. "+
+                (focus ? "The demo finding is "+label+". " : "")+
+                "Check the live dashboard on port 8080 for current findings.";
+            return "I can’t confirm or rule out an attack from these records alone. "+
+                (focus ? "Review "+label+". "+(focus.advice || "Open Security alerts to inspect the evidence.") :
+                 alerts+" Check monitoring coverage and recent traffic.")+caution;
+        }
         if (/\b(threats?|suspicious|attacks?|breach)\b/.test(q)) {
             if (!focus) return alerts+" These records alone can’t rule out threats."+caution;
             return scope+(demo?"there ":"There ")+(fresh===1?"is ":"are ")+count(fresh,"new alert")+

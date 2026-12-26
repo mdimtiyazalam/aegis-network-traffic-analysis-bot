@@ -107,6 +107,13 @@
             const b=await request("/api/baseline?"+new URLSearchParams({host:d.host,end:d.end}));
             if(id!==version) return;
             status.textContent=summary(b);
+            if(!b.ready){
+                const progress=element("progress");
+                progress.max=b.min_active;
+                progress.value=Math.min(b.active,b.min_active);
+                progress.setAttribute("aria-label","Active five-minute intervals toward baseline");
+                status.append(progress,element("span",baselineReply(b,"remaining")));
+            }
             const missing=b.history-b.sufficient-b.missing;
             const parts=[
                 ["Last complete five minutes",evaluation(b)],

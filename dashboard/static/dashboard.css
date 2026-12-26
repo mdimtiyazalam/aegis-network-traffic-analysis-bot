@@ -1842,3 +1842,42 @@ html:root[data-material=soft] #brief :is(.dialog-head,.ns-prompts,.ns-foot) butt
     }
 }
 @keyframes soft-options {from{opacity:0;transform:translateY(-3px) scale(.99)}to{opacity:1;transform:none}}
+
+/* Chat text inherits its own bubble colour instead of the global muted paragraph. */
+#brief .ns-body .ns-me > p {color:#fff}
+#brief .ns-body .ns-bot > p {color:var(--text)}
+
+#hist-readiness progress {display:block;width:min(100%,26rem);height:.65rem;margin:.65rem 0;accent-color:var(--accent)}
+#hist-readiness span,.latest-grid .run-note {font-size:.9rem;line-height:1.5}
+.latest-grid .run-note {grid-column:1/-1;margin:.25rem 0}
+
+/* Preserve navigation geometry across short and scrolling views. */
+html {scrollbar-gutter:stable}
+html .shell .navigation button[data-view] {
+    transform:none!important;
+    scale:none!important;
+    font-weight:550;
+    transition:background-color .22s,color .22s,box-shadow .24s,border-color .22s;
+}
+.capture-context {display:none}
+@media (min-width:1200px) {
+    .shell {
+        max-width:2160px;
+        padding-inline:clamp(22px,1.5vw,32px);
+        grid-template-columns:clamp(248px,14.5vw,300px) minmax(0,1fr);
+    }
+    .sidebar {padding-inline:clamp(16px,1vw,22px)}
+    .navigation {gap:10px}
+    .navigation button {min-height:51px;font-size:16px}
+    .identity strong {font-size:18px}
+}
+@media (min-width:961px) and (min-height:760px) {
+    .capture-context {
+        display:grid;gap:6px;margin:0 -5px 18px;padding:15px;
+        background:color-mix(in srgb,var(--figure) 5%,transparent);
+        border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere;
+    }
+    .capture-context small {margin:0;font-size:13px}
+    .capture-context strong {color:var(--figure);font-size:16px}
+    .capture-context span {font-size:13px;color:var(--muted)}
+}

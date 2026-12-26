@@ -665,6 +665,18 @@ function renderOverview(data) {
         data.monitored_network + " · " +
         data.capture_interface;
 
+    const foot = document.querySelector(".sidebar-foot");
+    if (foot && data.monitored_network && data.capture_interface) {
+        let context = foot.querySelector(".capture-context");
+        if (!context) {
+            context = element("div", null, "capture-context");
+            context.append(element("small", "Monitored network"), element("strong"), element("span"));
+            foot.prepend(context);
+        }
+        context.children[1].textContent = data.monitored_network;
+        context.children[2].textContent = "Interface · " + data.capture_interface;
+    }
+
     $("updated").textContent =
         "Updated " +
         timeLabel(data.generated_at) +
@@ -740,6 +752,13 @@ function renderOverview(data) {
             );
 
             grid.append(item);
+        }
+
+        if (summary.analyzed_packets === 0) {
+            grid.append(element("p", summary.excluded_packets > 0
+                ? "No packets were analyzed in this run. Inspect the run for excluded traffic."
+                : "No packets were analyzed in this run. Earlier activity is available in Traffic history.",
+                "run-note"));
         }
 
         latest.append(
@@ -1338,7 +1357,7 @@ function changeSurface(update) {
 // Quick clicks and keyboard activation get the same release as a held button.
 document.addEventListener("click",event=>{
     const button=event.target.closest?.(".shell button:enabled");
-    if(!button || !button.animate || button.matches(".hist-bar,#noesis") ||
+    if(!button || !button.animate || button.matches(".hist-bar,#noesis,[data-view]") ||
        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const knob=button.querySelector(".switch-knob");
     const node=knob || button;
