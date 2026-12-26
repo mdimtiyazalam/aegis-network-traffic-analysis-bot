@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 448" aria-hidden="true">
+<defs><linearGradient id="shine" x1="0" y1="0" x2=".38" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".39" stop-color="white" stop-opacity=".37"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
+<path fill="#205653" fill-rule="evenodd" d="M10 437 196 53Q216 11 258 11H282Q326 11 344 53L530 437Q442 329 379 338Q320 346 270 437Q219 346 161 338Q98 329 10 437ZM152 257Q270 155 388 257Q270 342 152 257Z"/>
+<path fill="url(#shine)" d="M263 19Q321 15 337 58L412 219Z"/></svg>

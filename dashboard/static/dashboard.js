@@ -1278,119 +1278,8 @@ applyTheme(
 // Theme switching event
 
 
-// Create an irregular 48-point liquid edge.
-
-function inkShape(x, y, radius, phase) {
-
-    const points = [];
-
-    for (let i = 0; i < 48; i++) {
-
-        const angle = i * Math.PI / 24;
-
-        const edge = 1
-            + .085 * Math.sin(angle * 7 + phase)
-            + .040 * Math.cos(angle * 11 - phase);
-
-        const r = radius * edge;
-
-        points.push(
-            `${(x + Math.cos(angle) * r).toFixed(2)}px ` +
-            `${(y + Math.sin(angle) * r).toFixed(2)}px`
-        );
-    }
-
-    return "polygon(" + points.join(",") + ")";
-}
-
-
-let themeAnimating = false;
-
-
-async function switchTheme() {
-
-    if (themeAnimating) return;
-
-    const root = document.documentElement;
-
-    const midnight = root.dataset.theme !== "midnight";
-
-    if (
-        typeof document.startViewTransition !== "function" ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-        applyTheme(midnight);
-        return;
-    }
-
-    // Calculate the exact center of the theme switch.
-
-    const rect = $("theme-toggle").getBoundingClientRect();
-
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-
-    // Calculate the radius needed to cover the entire viewport.
-
-    const radius = 1.25 * Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-    );
-
-    themeAnimating = true;
-
-    root.classList.toggle("ink-leaving", !midnight);
-
-    let transition;
-
-    try {
-
-        transition = document.startViewTransition(
-            () => applyTheme(midnight)
-        );
-
-        await transition.ready;
-
-        const frames = [
-            {clipPath: inkShape(x, y, 1, 0)},
-            {clipPath: inkShape(x, y, radius * .35, 1)},
-            {clipPath: inkShape(x, y, radius * .73, 2)},
-            {clipPath: inkShape(x, y, radius, 3)}
-        ];
-
-        // Retract the darkness when returning to light mode.
-
-        if (!midnight) frames.reverse();
-
-        root.animate(frames, {
-
-            duration: midnight ? 1900 : 1400,
-
-            easing: "cubic-bezier(.35,.05,.30,1)",
-
-            pseudoElement: midnight
-                ? "::view-transition-new(root)"
-                : "::view-transition-old(root)",
-
-            fill: "both"
-        });
-
-        await transition.finished;
-
-    } catch {
-
-        if (transition) transition.skipTransition();
-
-        if ((root.dataset.theme === "midnight") !== midnight) {
-            applyTheme(midnight);
-        }
-
-    } finally {
-
-        root.classList.remove("ink-leaving");
-
-        themeAnimating = false;
-    }
+function switchTheme() {
+    changeSurface(() => applyTheme(document.documentElement.dataset.theme !== "midnight"));
 }
 
 $("theme-toggle").addEventListener("click", switchTheme);
@@ -1402,3 +1291,60 @@ $("theme-toggle").addEventListener("click", switchTheme);
 refresh();
 
 setInterval(refresh, 5000);
+
+// Crossfade the surfaces and let the browser interpolate the control positions.
+function changeSurface(update) {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        update();
+        return;
+    }
+    const transition = document.startViewTransition(update);
+    transition.ready.catch(() => {}); // A second tap can skip the preceding animation.
+}
+
+// Optional material preference, independent of dark mode.
+(() => {
+    const actions = document.querySelector(".topbar-actions");
+    if (!actions || document.getElementById("material-picker")) return;
+    const tray = document.createElement("div");
+    tray.id = "material-picker";
+    tray.setAttribute("role","group");
+    tray.setAttribute("aria-label","Dashboard material");
+    const key = "aegis-material-v1";
+    function set(value) {
+        document.documentElement.dataset.material = value;
+        const icon = document.getElementById("aegis-icon");
+        if (icon) icon.href = value === "soft" ? "/static/aegis-teal.svg" : "/static/aegis-red.svg";
+        for (const btn of tray.children)
+            btn.setAttribute("aria-pressed",String(value===btn.value));
+    }
+    for(const name of ["Glass","Soft"]) {
+        const btn = document.createElement("button");
+        btn.type="button";
+        btn.textContent=name;
+        btn.value=name.toLowerCase();
+        btn.addEventListener("click",()=>{
+            if (document.documentElement.dataset.material !== btn.value) changeSurface(() => set(btn.value));
+            try {localStorage.setItem(key,btn.value);} catch {}
+        });
+        tray.append(btn);
+    }
+    actions.prepend(tray);
+    let initial="glass";
+    try {if(localStorage.getItem(key)==="soft") initial="soft";} catch {}
+    set(initial);
+})();
+
+// Quick clicks and keyboard activation get the same release as a held button.
+document.addEventListener("click",event=>{
+    const button=event.target.closest?.(".shell button:enabled");
+    if(!button || !button.animate || button.matches(".hist-bar,#noesis") ||
+       matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const knob=button.querySelector(".switch-knob");
+    const node=knob || button;
+    const frames=knob ? ["1 1","1.22 .88",".93 1.06","1 1"] :
+        button.closest("#material-picker") ? ["1",".92","1.035","1"] : ["1",".953","1.018","1"];
+    node.getAnimations().filter(a=>a.id==="aegis-press").forEach(a=>a.cancel());
+    node.animate(frames.map((scale,i)=>({scale,offset:[0,.19,.64,1][i],easing:"ease-in-out"})),
+       {id:"aegis-press",duration:knob?470:330});
+},true);

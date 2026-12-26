@@ -113,7 +113,10 @@ th{{background:#f3f5f7;color:#48566a}}tr,.protocol,aside,section{{break-inside:a
 footer{{margin-top:24px;padding:10px 0;border-top:1px solid #ccc}}
 @media screen and (max-width:620px){{section{{grid-template-columns:1fr 1fr}}body{{font-size:14px;margin-top:14px}}table{{display:block;overflow-x:auto;font-size:12px}}td,th{{white-space:nowrap}}.protocol{{gap:6px;grid-template-columns:1.3fr 1fr 1fr 1fr}}.axis{{font-size:10px}}}}
 @media print{{@page{{size:A4;margin:14mm}}*{{print-color-adjust:exact;-webkit-print-color-adjust:exact}}body{{margin:0;padding:0;font-size:10pt}}section{{margin:12px 0}}section div{{padding:8px;font-size:9pt}}strong{{font-size:16pt}}h1{{font-size:23pt}}h2{{font-size:12pt;margin:14px 0 4px}}.chart{{height:100px}}td,th{{padding:4px;font-size:9pt}}.timeline{{break-before:page}}thead{{display:table-header-group}}p{{orphans:3;widows:3}}}}
-</style><header>AEGIS &nbsp; / &nbsp; {label} &nbsp; / &nbsp; UTC</header>
+</style><header><svg width="32" height="27" style="vertical-align:middle;margin-right:9px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 448" aria-hidden="true">
+<defs><linearGradient id="shine" x1="0" y1="0" x2=".38" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".39" stop-color="white" stop-opacity=".37"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
+<path fill="#b32b22" fill-rule="evenodd" d="M10 437 196 53Q216 11 258 11H282Q326 11 344 53L530 437Q442 329 379 338Q320 346 270 437Q219 346 161 338Q98 329 10 437ZM152 257Q270 155 388 257Q270 342 152 257Z"/>
+<path fill="url(#shine)" d="M263 19Q321 15 337 58L412 219Z"/></svg>AEGIS &nbsp; / &nbsp; {label} &nbsp; / &nbsp; UTC</header>
 <h1>Traffic and security report</h1>
 <p><b>{scope}</b> · {readable(d["start"])} to {readable(d["end"])} UTC (end excluded)</p>
 <small>Generated {readable(now)} UTC</small>

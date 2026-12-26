@@ -20,6 +20,9 @@ from database import db_manager
 ROOT = Path(__file__).resolve().parent
 
 ASSETS = {
+    "/static/aegis-red.svg": ("static/aegis-red.svg", "image/svg+xml"),
+    "/static/aegis-teal.svg": ("static/aegis-teal.svg", "image/svg+xml"),
+
     "/static/history.js": ("static/history.js", "text/javascript; charset=utf-8"),
     "/static/history.css": ("static/history.css", "text/css; charset=utf-8"),
     "/static/noesis.js": ("static/noesis.js", "text/javascript; charset=utf-8"),

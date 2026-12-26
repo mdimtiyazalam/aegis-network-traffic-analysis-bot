@@ -1,3 +1,5 @@
+<img src="dashboard/static/aegis-red.svg" width="80" alt="AEGIS">
+
 # AEGIS — Network traffic analysis bot
 
 I built AEGIS to follow network activity from the moment a packet reaches my Ubuntu lab server to the moment I can investigate it on a dashboard. I used a second VM running Kali Linux to generate controlled traffic.

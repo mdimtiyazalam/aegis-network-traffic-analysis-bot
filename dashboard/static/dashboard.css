@@ -1553,3 +1553,292 @@ pre {
     .review-entry {grid-template-columns:minmax(0,1fr)}
     #details .dialog-head {padding:10px 14px}
 }
+
+
+/* AEGIS optional relief. Keep data marks, warning badges and NOESIS independent. */
+#material-picker{display:inline-flex;padding:4px;gap:3px;border-radius:30px;background:rgba(80,85,90,.1);border:1px solid var(--line)}
+#material-picker button{font-size:13px;padding:7px 14px;border:0;border-radius:25px;background:transparent;color:var(--muted);font-weight:600}
+#material-picker button[aria-pressed=true]{background:var(--text);color:var(--deep)}
+:root[data-material=soft]{
+ --plane:#e7eeeF;--face:#eaf0f1;--well:#dfe8e9;--text:#172e32;--muted:#425c60;
+ --line:#c1cfd1;--lift:#ffffffed;--shade:#aabec4aa;--glint:#ffffffed;
+ --accent:#106055;--key:#147465;--key-bottom:#0c574e;--ring:#006550;
+ --rise:7px 8px 17px var(--shade),-6px -7px 16px var(--lift),inset 1px 1px var(--glint);
+ --press:inset 3px 4px 7px var(--shade),inset -3px -3px 6px var(--lift);
+ --small:3px 4px 7px var(--shade),-3px -3px 7px var(--lift),inset 1px 1px var(--glint);
+ --surface:linear-gradient(142deg,var(--face),var(--plane));
+}
+:root[data-material=soft][data-theme=midnight]{
+ --plane:#202125;--face:#27282d;--well:#1c1d21;--text:#f6f5f4;--muted:#c0c1ca;
+ --line:#414248;--lift:#37383e9e;--shade:#090a0fba;--glint:#ffffff0c;
+ --accent:#ff8477;--key:#c63731;--key-bottom:#9c201f;--ring:#ff978c;
+}
+html:root[data-material=soft] body{background:var(--plane)}
+:root[data-material=soft] .shell :is(.panel,.sidebar,.metric).glass{
+ background:var(--surface);border:1px solid var(--glint);border-radius:22px;
+ box-shadow:var(--rise);backdrop-filter:none;-webkit-backdrop-filter:none
+}
+:root[data-material=soft] .shell .metric strong{font-variant-numeric:tabular-nums}
+:root[data-material=soft] .shell .navigation button[aria-current=page],
+:root[data-material=soft] .shell :is(input:not([type=checkbox]),select,textarea,.latest-stat),
+:root[data-material=soft] #hist-assessment>div,
+:root[data-material=soft] #material-picker,
+:root[data-material=soft] #history .hist-switch>div{
+ background:var(--well);box-shadow:var(--press);color:var(--text);border:1px solid var(--line)
+}
+:root[data-material=soft] #history .hist-switch>div{border-radius:15px;padding:4px;gap:4px}
+:root[data-material=soft] #hist-assessment{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+:root[data-material=soft] #hist-assessment>div{overflow-wrap:anywhere}
+:root[data-material=soft] .shell :is(input,select,textarea){border-color:color-mix(in srgb,var(--muted) 75%,var(--plane))}
+:root[data-material=soft] .shell :is(input,textarea)::placeholder{color:var(--muted)}
+:root[data-material=soft] .shell select option{background:var(--face);color:var(--text)}
+:root[data-material=soft] .shell :is(.refresh,.subtle,.detail-button,#hist-reset,#hist-download),
+:root[data-material=soft] #material-picker button[aria-pressed=true]{
+ color:var(--accent);background:var(--surface);box-shadow:var(--small);font-weight:650
+}
+:root[data-material=soft] #history .hist-switch button{background:transparent;border:1px solid transparent;color:var(--muted)}
+:root[data-material=soft] #history :is(#hist-go,.hist-switch button[aria-pressed=true]){
+ background:linear-gradient(150deg,var(--key),var(--key-bottom));color:white;
+ box-shadow:var(--small);font-weight:650
+}
+:root[data-material=soft] .shell .theme-toggle{box-shadow:var(--press)}
+:root[data-material=soft] .shell .navigation button[aria-current=page]::before{background:var(--accent);box-shadow:none}
+:root[data-material=soft] .shell button:not(.hist-bar):not(#noesis):enabled:hover{filter:brightness(1.07)}
+:root[data-material=soft] .shell button:not(.hist-bar):not(#noesis):enabled:active{box-shadow:var(--press);transform:translateY(1px)}
+:root[data-material=soft] .shell :focus-visible,#material-picker button:focus-visible{outline:3px solid var(--ring,var(--sage));outline-offset:3px}
+@media(max-width:1000px){:root[data-material=soft] #hist-assessment{grid-template-columns:1fr}}
+@media(max-width:760px){.shell .topbar{flex-wrap:wrap;gap:12px}.topbar-actions{gap:10px}}
+@media(prefers-reduced-motion:reduce){#material-picker button,:root[data-material=soft] .shell button:not(#noesis){transition:none;transform:none!important}}
+@media(forced-colors:active){#material-picker button[aria-pressed=true],#history .hist-switch button[aria-pressed=true]{border:2px solid Highlight}}
+
+/* Separate brand palettes. */
+html:root {--packet:#ad201d;--figure:#97231e;--glow:#e34839;--ease:cubic-bezier(.22,.8,.24,1)}
+html:root[data-theme=midnight]{--packet:#c7342d;--figure:#ff8c81;--glow:#ff6253}
+html:root[data-material=soft]{--packet:#2a835f;--figure:#12544f;--glow:#2a835f}
+html:root[data-material=soft][data-theme=midnight]{--packet:#53b997;--figure:#92dfc1;--accent:#92dfc1;--ring:#92dfc1;--key:#147465;--key-bottom:#0c574e}
+html:root[data-material=soft] .shell .mark{background:linear-gradient(145deg,#2a835f,#12544f);box-shadow:0 6px 16px #11463835,inset 0 1px 1px #ffffff52}
+html:root[data-material=soft] .shell #history #hist-bars .hist-bar:not(.no-run)::after{background:#428578;opacity:1}
+html:root[data-material=soft][data-theme=midnight] .shell .theme-toggle{background:#147465;border-color:#289b7d}
+html:root[data-material=soft] .shell .navigation button[aria-current=page]{color:var(--figure)}
+
+html:root .shell .mark{color:white;background:linear-gradient(145deg,var(--glow),var(--packet) 74%);box-shadow:0 6px 16px #910f1029,inset 0 1px 1px #ffffff52}
+html:root .shell .metric strong,html:root .shell .chart-summary strong{color:var(--figure)}
+html:root[data-material=glass] .shell #history :is(#hist-go,.hist-switch button[aria-pressed=true]),
+html:root .shell #history #hist-bars .hist-bar:not(.empty) span{background:var(--packet)}
+html:root .shell #history #hist-bars .hist-bar:not(.no-run)::after{background:var(--packet);opacity:.54}
+html:root .shell #history .hist-bar[aria-pressed=true] span{outline:2px solid var(--text);outline-offset:1px}
+html:root .shell #history .hist-bar:hover span{filter:brightness(1.2)}
+html:root[data-material=glass]:not([data-theme=midnight]) .shell .theme-toggle{background:#d8d3cf}
+html:root[data-theme=midnight] .shell .theme-toggle{background:var(--packet)}
+html:root[data-material=glass]:not([data-theme=midnight]) .shell .navigation button[aria-current=page]::before{background:var(--packet);box-shadow:0 0 10px #ad201d50}
+html:root[data-material=glass]:not([data-theme=midnight]) .shell .navigation button[aria-current=page]{color:var(--figure);border-color:#ad201d44;background-color:#ad201d0d}
+html:root[data-material=glass]:not([data-theme=midnight]) .shell .refresh{color:var(--figure);border-color:#ad201d44;background-color:#ad201d0d}
+html:root #material-picker{display:grid;grid-template-columns:1fr 1fr;isolation:isolate;position:relative}
+html:root #material-picker button{box-shadow:none;background:transparent;transform:none}
+#material-picker::before{content:"";position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc(50% - 5.5px);border-radius:24px;background:var(--text)}
+:root[data-material=soft] #material-picker::before{transform:translateX(calc(100% + 3px));background:var(--surface);box-shadow:var(--small)}
+/* Keep controls live while the dashboard fades between palettes. */
+@media (prefers-reduced-motion:no-preference){
+ .shell .topbar-actions{view-transition-name:aegis-controls}
+ ::view-transition-group(aegis-controls){z-index:5;animation:none}
+ ::view-transition-old(aegis-controls){display:none}
+ ::view-transition-new(aegis-controls){animation:none;mix-blend-mode:normal}
+ ::view-transition-new(root){animation:aegis-blend .48s var(--ease) both}
+ .shell #history .hist-bar span{transition:height .48s var(--ease),filter .2s}
+ .shell .topbar-actions{--spring:cubic-bezier(.28,1.35,.42,1)}
+ #material-picker,#material-picker button,.shell .theme-control{transition:color .29s ease,box-shadow .4s,border-color .4s,background-color .4s}
+ html:root #material-picker::before{
+  pointer-events:none;background:var(--text);
+  transition:transform .54s var(--spring),background-color .34s ease,box-shadow .38s,scale .21s var(--spring)
+ }
+ html:root[data-material=soft] #material-picker::before{background:var(--face)}
+ #material-picker:active::before{scale:.94 .92}
+ html:root .shell #theme-toggle{transition:background-color .38s,border-color .38s,box-shadow .4s;transform:none}
+ html:root .shell #theme-toggle .switch-knob{
+  transition:transform .48s var(--spring),scale .28s var(--spring),box-shadow .35s;
+  box-shadow:0 2px 5px #0003,0 1px 2px #0002
+ }
+ html:root .shell #theme-toggle:active .switch-knob{scale:1.15 .88}
+ #theme-toggle[aria-checked=true] .switch-knob{box-shadow:0 2px 7px #0005}
+ .shell button:enabled:not(.hist-bar,#noesis,#theme-toggle,#material-picker button){
+  transition:transform .34s cubic-bezier(.2,1.4,.36,1),box-shadow .28s ease,filter .25s,background-color .28s,color .25s,border-color .28s;
+ }
+ @media(hover:hover){
+  .shell button:enabled:not(.hist-bar,#noesis,#theme-toggle,#material-picker button):hover{transform:translateY(-1.5px);filter:brightness(1.06)}
+  #theme-toggle:hover .switch-knob{scale:1.07}
+ }
+ .shell button:enabled:not(.hist-bar,#noesis,#theme-toggle,#material-picker button):active{
+  transition-duration:.09s;transform:translateY(1px) scale(.955);box-shadow:inset 0 2px 6px #0003
+ }
+ .shell .hist-controls :is(input,select){transition:box-shadow .3s,border-color .3s}
+ .shell .hist-controls :is(input,select):focus-visible{box-shadow:var(--press,inset 0 1px 3px #0001),0 0 0 4px color-mix(in srgb,var(--packet) 14%,transparent)}
+}
+@keyframes aegis-blend{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #material-picker::before,.shell .switch-knob,.shell .glass,.shell button{transition:none!important}
+ .shell button:not(#noesis){transform:none!important}
+}
+
+html:root .shell #history .metric:hover{transform:none}
+html:root .shell #history .metric{cursor:default}
+html:root .shell #history .hist-bar[aria-pressed=true] span{outline:none;filter:brightness(1.15);box-shadow:0 0 0 1px var(--figure)}
+#history :is(#detail,#hist-hover){font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ #history #hist-bars .hist-bar span{transition:height .48s var(--ease),filter .18s,box-shadow .18s}
+}
+
+/* Light and shadow for the four history summaries only. */
+html:root .shell #history .metrics .metric.glass{
+ --hx-light:var(--lift,#ffffffb0);--hx-shadow:var(--shade,#6344382a);
+ --hx-edge:var(--glint,#ffffffce);
+ box-shadow:-5px -5px 13px var(--hx-light),6px 8px 16px var(--hx-shadow),inset 1px 1px 1px var(--hx-edge),inset -1px -1px 2px #0000000c;
+ transition:transform .38s cubic-bezier(.22,.9,.32,1.15),box-shadow .35s ease;
+ isolation:isolate;position:relative
+}
+html:root[data-theme=midnight][data-material=glass] .shell #history .metrics .metric.glass{
+ --hx-light:#ffffff0b;--hx-shadow:#0006;--hx-edge:#ffffff1f
+}
+#history .metrics .metric.glass::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse at 24% 0%,var(--hx-edge),transparent 72%);
+ opacity:.12;transition:opacity .3s;z-index:-1
+}
+@media(hover:hover) and (pointer:fine){
+ html:root .shell #history .metrics .metric.glass:hover{
+ transform:translateY(-4px);
+ box-shadow:-7px -7px 17px var(--hx-light),9px 13px 22px var(--hx-shadow),inset 1px 1px 1px var(--hx-edge),inset -1px -1px 2px #0000000e
+ }
+ #history .metrics .metric.glass:hover::after{opacity:.44}
+}
+html:root .shell #history .metrics .metric.glass:active{
+ transform:translateY(1px) scale(.989);transition-duration:.11s;
+ box-shadow:-1px -1px 3px var(--hx-light),1px 1px 3px var(--hx-shadow),inset -3px -3px 7px var(--hx-light),inset 3px 3px 7px var(--hx-shadow)
+}
+@media(prefers-reduced-motion:reduce){
+ html:root .shell #history .metrics .metric.glass,#history .metrics .metric.glass::after{transform:none!important;transition:none!important}
+}
+
+html:root[data-material] .shell .identity .mark,html:root .shell .identity .mark,html:root[data-material] .shell .mark.mark{
+ background:none;border:0;box-shadow:none;border-radius:0;width:46px;height:42px;flex-basis:46px;position:relative;overflow:visible
+}
+.mark img,.mark svg{width:100%;height:100%;position:absolute;inset:0;filter:drop-shadow(0 3px 2px #0002)}
+.mark :last-child{opacity:0}
+:root[data-material=soft] .mark :first-child{opacity:0}
+:root[data-material=soft] .mark :last-child{opacity:1}
+:root[data-material=soft][data-theme=midnight] .mark :last-child{filter:brightness(1.97) saturate(.86)}
+:root[data-material=glass][data-theme=midnight] .mark :first-child{filter:brightness(1.32)}
+
+/* Light Glass sidebar — replace the entire legacy teal gradient. */
+html:root[data-material="glass"]:not([data-theme="midnight"]) .shell .navigation button:hover {
+    background: rgba(173, 32, 29, .045);
+    border-color: rgba(173, 32, 29, .19);
+    color: var(--figure);
+}
+html:root[data-material="glass"]:not([data-theme="midnight"]) .shell .navigation button[aria-current="page"] {
+    background: linear-gradient(110deg, rgba(173,32,29,.11), rgba(173,32,29,.045));
+    border-color: rgba(173, 32, 29, .24);
+    color: var(--figure);
+    box-shadow: inset 0 1px 0 #ffffff85;
+}
+html:root[data-material="glass"]:not([data-theme="midnight"]) .shell .navigation button[aria-current="page"]::before {
+    border-color: var(--packet);
+    background: var(--packet);
+    box-shadow: 0 0 8px #ad201d30;
+}
+html:root[data-material="glass"]:not([data-theme="midnight"]) .shell .navigation button:focus-visible {
+    outline: 2px solid var(--figure);
+    outline-offset: 2px;
+}
+
+/* Match the floating assistant to the Soft dashboard in both modes. */
+html:root[data-material=soft] #brief.glass {
+    --ns-accent:var(--accent);
+    --chat-line:var(--line);
+    --chat-soft:var(--well);
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--glint);
+    box-shadow:0 22px 58px #071f2a38,var(--rise);
+    backdrop-filter:none;
+}
+html:root[data-material=soft] #brief::backdrop {background:#0b20252b;backdrop-filter:blur(3px)}
+html:root[data-material=soft] #brief .dialog-head,
+html:root[data-material=soft] #brief .ns-foot {background:transparent;border-color:var(--line)}
+html:root[data-material=soft] #brief .ns-body {padding-inline:20px;scrollbar-color:var(--line) transparent}
+html:root[data-material=soft] #brief .ns-prompts {gap:10px;padding:2px 0 8px}
+html:root[data-material=soft] #brief :is(.dialog-head,.ns-prompts) button {
+    background:var(--surface);color:var(--text);border:1px solid var(--glint);
+    box-shadow:var(--small);font-weight:550;max-width:100%;overflow-wrap:anywhere;
+}
+html:root[data-material=soft] #brief .ns-prompts button {padding:7px 15px;border-radius:15px}
+html:root[data-material=soft] #brief .ns-foot div {
+    background:var(--well);box-shadow:var(--press);border:1px solid var(--line);
+    padding:7px 8px;border-radius:25px;
+}
+html:root[data-material=soft] #brief .ns-foot div:focus-within {
+    border-color:var(--accent);box-shadow:var(--press),0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)
+}
+html:root[data-material=soft] #brief .ns-foot textarea {background:transparent;box-shadow:none;color:var(--text)}
+html:root[data-material=soft] #brief :is(.ns-foot button,.ns-me) {
+    background:linear-gradient(145deg,var(--key),var(--key-bottom));color:#fff;box-shadow:var(--small)
+}
+html:root[data-material=soft] #brief .ns-foot button:disabled {opacity:.58;box-shadow:none}
+html:root[data-material=soft] #brief button:focus-visible {outline:2px solid var(--ring);outline-offset:3px}
+@media(hover:hover){
+    html:root[data-material=soft] #brief :is(.dialog-head,.ns-prompts) button:enabled:hover {
+        color:var(--accent);transform:translateY(-1px);border-color:var(--line)
+    }
+}
+html:root[data-material=soft] #brief :is(.dialog-head,.ns-prompts,.ns-foot) button:enabled:active {
+    box-shadow:var(--press);transform:translateY(1px) scale(.98)
+}
+@media(prefers-reduced-motion:no-preference){
+    html:root[data-material=soft] #brief button {transition:box-shadow .23s,color .2s,transform .26s var(--ease),border-color .2s}
+}
+@media(prefers-reduced-motion:reduce){
+    html:root[data-material=soft] #brief button {transform:none!important;transition:none}
+}
+
+/* Native customizable selects keep the form value and keyboard semantics. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+    html:root[data-material=soft] .shell select,
+    html:root[data-material=soft] .shell select::picker(select) {
+        appearance:base-select;
+    }
+    html:root[data-material=soft] .shell select {
+        align-items:center;cursor:pointer;
+    }
+    html:root[data-material=soft] .shell select::picker-icon {
+        content:"";width:7px;height:7px;align-self:center;margin:0 5px 3px 14px;
+        border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);
+    }
+    html:root[data-material=soft] .shell select:open::picker-icon {transform:rotate(225deg);margin-block:4px 0}
+    html:root[data-material=soft] .shell select::picker(select) {
+        color:var(--text);background:var(--face);padding:8px;
+        margin-block:8px;border-radius:18px;border:1px solid var(--glint);
+        box-shadow:var(--rise),0 14px 24px #00191e20;
+        min-inline-size:anchor-size(width);max-block-size:min(320px,60dvh);
+        scrollbar-color:var(--line) var(--plane);
+    }
+    html:root[data-material=soft] .shell select option {
+        display:flex;align-items:center;justify-content:space-between;
+        background:transparent;color:var(--text);border-radius:12px;
+        min-height:39px;padding:8px 14px;cursor:pointer;margin-block:2px;
+    }
+    html:root[data-material=soft] .shell select option::checkmark {order:1;color:inherit}
+    html:root[data-material=soft] .shell select option:hover {
+        background:var(--surface);color:var(--accent);box-shadow:var(--small)
+    }
+    html:root[data-material=soft] .shell select option:checked {
+        background:var(--well);color:var(--accent);font-weight:650;box-shadow:var(--press)
+    }
+    html:root[data-material=soft] .shell select option:focus-visible {
+        outline:2px solid var(--ring);outline-offset:-2px
+    }
+    @media(prefers-reduced-motion:no-preference) {
+        html:root[data-material=soft] .shell select::picker-icon {transition:transform .24s var(--ease)}
+        html:root[data-material=soft] .shell select:open::picker(select) {animation:soft-options .23s var(--ease)}
+        html:root[data-material=soft] .shell select option {transition:box-shadow .16s,color .16s}
+    }
+}
+@keyframes soft-options {from{opacity:0;transform:translateY(-3px) scale(.99)}to{opacity:1;transform:none}}

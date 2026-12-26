@@ -37,7 +37,9 @@
                 if(selected) selected.setAttribute("aria-pressed","false");
                 selected=btn;
                 selected.setAttribute("aria-pressed","true");
-                el("hover").textContent=text;
+                const start=stamp(b.start);
+                const time=d.start.slice(0,10)===d.end.slice(0,10)?start.slice(11,16):start.slice(5,16);
+                el("hover").textContent=time+" UTC · "+number(b[measure])+" "+measure;
             };
             el("bars").append(btn);
             if(b.start===peak.start) btn.onclick();
